@@ -1,0 +1,40 @@
+{
+  "ferramenta": {
+    "nome": "CineLabs-Cortes",
+    "repo": "https://github.com/cinelabsaudivisual/CineLabs-Cortes"
+  },
+  "skills": [
+    {
+      "nome": "ponytail",
+      "ordem": 0,
+      "obrigatoria": true,
+      "repo": "https://github.com/DietrichGebert/ponytail",
+      "subdir": "skills/ponytail",
+      "nota": "ativar ANTES de qualquer coisa"
+    },
+    {
+      "nome": "virality",
+      "obrigatoria": true,
+      "repo": "https://github.com/Ootto-AI/claude-virality-skill",
+      "subdir": "virality"
+    },
+    {
+      "nome": "hook-writer",
+      "obrigatoria": true,
+      "repo": "https://github.com/social-media-skills/skills",
+      "subdir": "skills/hook-writer"
+    },
+    {
+      "nome": "captions-and-clipping",
+      "obrigatoria": true,
+      "repo": "https://github.com/social-media-skills/skills",
+      "subdir": "skills/captions-and-clipping"
+    },
+    {
+      "nome": "ig-virais",
+      "obrigatoria": true,
+      "incluida": "skills-incluidas/ig-virais",
+      "nota": "sem repositorio no GitHub: viaja dentro do ZIP"
+    }
+  ]
+}

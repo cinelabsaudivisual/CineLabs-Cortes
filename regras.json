@@ -1,0 +1,169 @@
+{
+  "_nota": "Regras da CineLabs-Cortes. Editar aqui muda o comportamento de todos os scripts.",
+  "cortes": {
+    "minimo_por_video": 12,
+    "duracao_alvo_s": [
+      20,
+      60
+    ],
+    "duracao_relaxada_s": [
+      15,
+      60
+    ],
+    "espaco_minimo_entre_cortes_s": 20,
+    "duracao_max_s": 60,
+    "duracao_min_s": 20,
+    "duracao_padrao_s": 45,
+    "duracao_flexivel": "60 s e o TETO, nao a meta. O corte termina no fim de uma frase e dura o que o tema, o gancho e o potencial pedirem. O Claude pode gravar em scores.json 'dur_alvo' para escolher o fim."
+  },
+  "resolucao": {
+    "saida_vertical": [
+      1080,
+      1920
+    ],
+    "minimo_lado_curto_px": 1080,
+    "regra": "Nunca exportar abaixo de 1080x1920 (9:16) nem aceitar fonte com altura menor que 1080. Se o recorte exigir ampliacao, o relatorio informa o fator e a entrega diz que nao e resolucao nativa.",
+    "modo": "vertical",
+    "modos": {
+      "vertical": "1080x1920, recorte lateral ampliado (1,78x se a fonte for 1080p); entrega avisa que nao e nativo",
+      "nativo": "saida = recorte puro (606x1080 de fonte 1080p), sem ampliar; abaixo de 1080x1920"
+    }
+  },
+  "legendas": {
+    "revisao_gramatical_obrigatoria": true,
+    "perguntar_duvidas": true,
+    "linhas_estilo_capcut": {
+      "max_palavras": 4,
+      "max_letras": 20
+    },
+    "estilo_padrao": "editorial-highlight",
+    "y_percentual_centro": 58,
+    "tipos": {
+      "editorial-highlight": "revista, palavra-chave em tarja",
+      "pop-sticker": "blocos coloridos com contorno e adesivos",
+      "paper-plane": "aviao de papel puxa a linha",
+      "smoke-exit": "palavras pesadas que dissolvem em fumaca",
+      "explosive-breakup": "caixa alta que explode no fim da linha",
+      "rolodex-flip": "palavra a palavra virando como rolodex",
+      "retro-typer": "maquina de escrever com cursor"
+    },
+    "tipos_status": "medido em 6 amostras de 1 corte (exemplos/EP07/corte_18); references/legendas-safezone.md. Texto menor que 34 px (regra CineLabs) NAO foi conferido nos tamanhos reduzidos.",
+    "tamanho_seguro": {
+      "editorial-highlight": 1.0,
+      "retro-typer": 0.85,
+      "rolodex-flip": 0.7,
+      "smoke-exit": 0.7
+    },
+    "tipos_bloqueados": {
+      "pop-sticker": "passa 11 px da safe zone mesmo a 0,7x",
+      "paper-plane": "passa 120 px a 1,0x (nao testado menor)",
+      "explosive-breakup": "passa 249 px a 1,0x (nao testado menor)"
+    }
+  },
+  "safe_zones": {
+    "_status": "ESTIMADO, NAO OFICIAL. Nenhuma rede publica pixels exatos (pesquisa de 2026-12-06). Valores = interseção dos mais restritivos de fontes de terceiros. Conferir no preview de cada app antes de publicar.",
+    "verificado_oficial": false,
+    "universal": {
+      "topo": 290,
+      "base": 670,
+      "esquerda": 120,
+      "direita": 180
+    },
+    "perfis": {
+      "instagram_reels": {
+        "topo": 270,
+        "base": 672,
+        "esquerda": 65,
+        "direita": 90,
+        "fonte": "porcentagens 14% topo / 35% base / 6% lados citadas por guias de terceiros"
+      },
+      "tiktok": {
+        "topo": 240,
+        "base": 660,
+        "esquerda": 120,
+        "direita": 120,
+        "fonte": "Socialync/AdKit, template In-Feed; TikTok diz que varia com a legenda"
+      },
+      "youtube_shorts": {
+        "topo": 288,
+        "base": 470,
+        "esquerda": 48,
+        "direita": 178,
+        "fonte": "template de anuncios do Google (288) e estimativas organicas de terceiros"
+      }
+    },
+    "elementos": [
+      "legendas",
+      "infograficos",
+      "cards",
+      "logos",
+      "palavras-chave",
+      "rosto"
+    ]
+  },
+  "audio": {
+    "loudness_alvo_lufs": -14,
+    "pico_max_dbfs": -1.5
+  },
+  "custo": "zero: nada de API paga, credito ou assinatura",
+  "reenquadro": {
+    "varios_rostos": true,
+    "falante_ativo": "movimento da boca (descontada a cabeca) com histerese; grupo inteiro se couber em 80% do recorte",
+    "corte_de_camera": "detectado; enquadramento nao desliza entre planos",
+    "correcao_manual": "--falante falante.json"
+  },
+  "enfase": {
+    "ativo": true,
+    "fonte": "/Library/Fonts/Anton-Regular.ttf",
+    "paleta": "esmeralda-ouro",
+    "opacidade": 0.92,
+    "tam_max": 520,
+    "duracao_s": 1.5,
+    "espaco_min_s": 3.4,
+    "max_a_cada_s": 8,
+    "zoom": 1.08,
+    "zoom_push": 1.05,
+    "regra": "palavra atras do narrador: 30-55% coberta e pior letra >=30% visivel (CineLabs vtool/palavra.py, lido em tempo de execucao); dentro da safe zone; zoom in e zoom out alternando punch e push em cada palavra Se o close nao deixa espaco, a pessoa RECUA (zoom out, ancorada na base, fundo desfocado) para abrir espaco acima da cabeca e volta com zoom in.",
+    "fonte_das_regras": "vendor/vtool (copia propria de palavra.py e paleta.py)",
+    "recuos": [
+      1.0,
+      0.9,
+      0.84,
+      0.78,
+      0.72
+    ],
+    "lead_s": 0.1,
+    "kx_max": 1.35,
+    "preenche_min": 0.8
+  },
+  "edicao": {
+    "padrao": "limpa",
+    "modos": {
+      "limpa": "EDICAO LIMPA: reenquadramento 9:16 (rastreio de rosto, corte de camera, varios rostos) + legenda revisada no tipo, fonte e cor escolhidos. Sem recorte da pessoa, sem palavra atras, sem zoom.",
+      "destaques": "EDICAO COM DESTAQUES: tudo da limpa + palavras de destaque atras do narrador (regra CineLabs) + zoom in e zoom out de enfase (punch, push e recuo).",
+      "naked": "EDICAO NAKED: so o corte, reenquadrado 9:16 com rastreio de rosto, na ordem do ranking. Sem legenda, sem palavra de destaque, sem zoom, audio original. Nao exige briefing nem revisao de legenda. Feita para seguir para a CineLabs, onde o usuario escolhe o tipo de edicao."
+    }
+  },
+  "preflight": {
+    "skills_obrigatorias": [
+      "ponytail",
+      "CineLabs-Cortes",
+      "virality",
+      "ig-virais",
+      "hook-writer",
+      "captions-and-clipping"
+    ],
+    "leituras_obrigatorias": [
+      "claude-md",
+      "skill-md",
+      "regras",
+      "licoes",
+      "rubrica"
+    ],
+    "validade_horas": 24,
+    "arquivos": [
+      "references/checklist-pre-processamento.md",
+      "references/licoes-erros.md"
+    ]
+  }
+}
